@@ -21,8 +21,23 @@ if(NOT EXISTS "${SMTG_VST3_SDK_PATH}/CMakeLists.txt")
     )
 endif()
 
+# Disable SDK examples and unnecessary components for faster builds
+set(SMTG_ENABLE_VSTGUI_SUPPORT OFF CACHE BOOL "" FORCE)
+set(SMTG_ENABLE_VST3_PLUGIN_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(SMTG_ENABLE_VST3_HOSTING_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(SMTG_RUN_VST_VALIDATOR OFF CACHE BOOL "" FORCE)
+
 # Add VST3 SDK
 add_subdirectory(${SMTG_VST3_SDK_PATH} ${CMAKE_BINARY_DIR}/vst3sdk)
+
+# Platform-specific main entry point
+if(APPLE)
+    set(PLATFORM_MAIN ${SMTG_VST3_SDK_PATH}/public.sdk/source/main/macmain.cpp)
+elseif(WIN32)
+    set(PLATFORM_MAIN ${SMTG_VST3_SDK_PATH}/public.sdk/source/main/dllmain.cpp)
+else()
+    set(PLATFORM_MAIN ${SMTG_VST3_SDK_PATH}/public.sdk/source/main/linuxmain.cpp)
+endif()
 
 # Plugin sources
 set(GRAIN_ENGINE_SOURCES
@@ -33,6 +48,7 @@ set(GRAIN_ENGINE_SOURCES
     src/grainengine_processor.h
     src/grainengine_controller.h
     src/version.h
+    ${PLATFORM_MAIN}
 )
 
 # Granular synthesis engine sources
@@ -61,6 +77,14 @@ target_link_libraries(GrainEngine PRIVATE
     sdk
 )
 
+# Add macOS export list for non-Xcode builds
+if(SMTG_MAC AND NOT XCODE)
+    set(EXPORT_LIST "${SMTG_VST3_SDK_PATH}/public.sdk/source/main/macexport.exp")
+    target_link_options(GrainEngine PRIVATE
+        -Wl,-exported_symbols_list,${EXPORT_LIST}
+    )
+endif()
+
 # Set plugin properties
 smtg_target_set_bundle(GrainEngine
     BUNDLE_IDENTIFIER "com.grainengine.vst3"
@@ -70,18 +94,17 @@ smtg_target_set_bundle(GrainEngine
 # Optional: Enable VSTGUI support (uncomment when ready for GUI development)
 # target_link_libraries(GrainEngine PRIVATE vstgui_support)
 
-# Installation
+# Installation paths
 if(SMTG_MAC)
-    set(SMTG_PLUGIN_TARGET_PATH "$ENV{HOME}/Library/Audio/Plug-Ins/VST3")
+    set(VST3_INSTALL_PATH "$ENV{HOME}/Library/Audio/Plug-Ins/VST3")
 elseif(SMTG_WIN)
-    set(SMTG_PLUGIN_TARGET_PATH "$ENV{PROGRAMFILES}/Common Files/VST3")
+    set(VST3_INSTALL_PATH "$ENV{PROGRAMFILES}/Common Files/VST3")
 elseif(SMTG_LINUX)
-    set(SMTG_PLUGIN_TARGET_PATH "$ENV{HOME}/.vst3")
+    set(VST3_INSTALL_PATH "$ENV{HOME}/.vst3")
 endif()
 
-# Copy plugin to VST3 folder after build (optional, for development)
-# add_custom_command(TARGET GrainEngine POST_BUILD
-#     COMMAND ${CMAKE_COMMAND} -E copy_directory
-#     "$<TARGET_FILE_DIR:GrainEngine>/../.."
-#     "${SMTG_PLUGIN_TARGET_PATH}/GrainEngine.vst3"
-# )
+# Install target: ninja install
+install(DIRECTORY "${CMAKE_BINARY_DIR}/VST3/${CMAKE_BUILD_TYPE}/GrainEngine.vst3"
+    DESTINATION "${VST3_INSTALL_PATH}"
+    COMPONENT plugin
+)

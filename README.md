@@ -26,6 +26,7 @@ A granular synthesis VST3 plugin inspired by [Sound Guru's The Mangle](https://r
 - CMake 3.19 or higher
 - C++17 compatible compiler
 - Steinberg VST3 SDK
+- Ninja (recommended for macOS without Xcode)
 
 ### Setup
 
@@ -34,28 +35,36 @@ A granular synthesis VST3 plugin inspired by [Sound Guru's The Mangle](https://r
 git clone --recursive https://github.com/steinbergmedia/vst3sdk.git
 ```
 
-2. Create build directory and configure:
+2. Install build tools (macOS):
+```bash
+brew install cmake ninja
+```
+
+3. Create build directory and configure:
 ```bash
 mkdir build && cd build
-cmake ..
+cmake -G Ninja -DCMAKE_BUILD_TYPE=Release ..
 ```
 
-Or specify a custom SDK path:
+4. Build:
 ```bash
-cmake -DSMTG_VST3_SDK_PATH=/path/to/vst3sdk ..
+ninja
 ```
 
-3. Build:
-```bash
-cmake --build . --config Release
-```
+The plugin will be built to `build/VST3/Release/GrainEngine.vst3` and symlinked to `~/Library/Audio/Plug-Ins/VST3/`.
 
 ### Platform-specific
 
-**macOS (Xcode):**
+**macOS (with Xcode):**
 ```bash
 cmake -GXcode ..
 xcodebuild -configuration Release
+```
+
+**macOS (without Xcode - using Ninja):**
+```bash
+cmake -G Ninja -DCMAKE_BUILD_TYPE=Release ..
+ninja
 ```
 
 **Windows (Visual Studio):**
@@ -66,8 +75,8 @@ cmake --build . --config Release
 
 **Linux:**
 ```bash
-cmake -DCMAKE_BUILD_TYPE=Release ..
-make -j$(nproc)
+cmake -G Ninja -DCMAKE_BUILD_TYPE=Release ..
+ninja
 ```
 
 ## Project Structure
