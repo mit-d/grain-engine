@@ -1,0 +1,100 @@
+# Grain Engine
+
+A granular synthesis VST3 plugin inspired by [Sound Guru's The Mangle](https://rekkerd.org/sound-guru-releases-mangle-granular-instrument/).
+
+## Features (Planned)
+
+### Core Granular Engine
+- Adjustable grain rate (0.1 - 100 grains/second)
+- Variable grain size (1ms - 1000ms)
+- Position control with randomization
+- Pitch shifting (-48 to +48 semitones) with randomization
+- Stereo pan with randomization
+- Per-grain envelope (attack/release)
+
+### Inspired by The Mangle
+- 8 independent layers/slots (planned)
+- Animated grain visualization (planned)
+- Drag & drop modulation system (planned)
+- Dual sequencers for rhythmic patterns (planned)
+- Multimode filter (LP/HP/BP/Notch)
+- LFO modulation
+
+## Building
+
+### Prerequisites
+- CMake 3.19 or higher
+- C++17 compatible compiler
+- Steinberg VST3 SDK
+
+### Setup
+
+1. Clone the VST3 SDK into the project directory:
+```bash
+git clone --recursive https://github.com/steinbergmedia/vst3sdk.git
+```
+
+2. Create build directory and configure:
+```bash
+mkdir build && cd build
+cmake ..
+```
+
+Or specify a custom SDK path:
+```bash
+cmake -DSMTG_VST3_SDK_PATH=/path/to/vst3sdk ..
+```
+
+3. Build:
+```bash
+cmake --build . --config Release
+```
+
+### Platform-specific
+
+**macOS (Xcode):**
+```bash
+cmake -GXcode ..
+xcodebuild -configuration Release
+```
+
+**Windows (Visual Studio):**
+```bash
+cmake -G "Visual Studio 17 2022" -A x64 ..
+cmake --build . --config Release
+```
+
+**Linux:**
+```bash
+cmake -DCMAKE_BUILD_TYPE=Release ..
+make -j$(nproc)
+```
+
+## Project Structure
+
+```
+grain-engine/
+├── CMakeLists.txt              # Main build configuration
+├── README.md
+├── src/
+│   ├── grainengine_cids.h      # Plugin IDs and parameter definitions
+│   ├── grainengine_processor.h/.cpp  # Audio processor (DSP)
+│   ├── grainengine_controller.h/.cpp # Parameter controller
+│   ├── grainengine_entry.cpp   # Plugin factory
+│   ├── version.h               # Version info
+│   └── dsp/
+│       ├── envelope.h/.cpp     # Grain envelope generator
+│       ├── grain.h/.cpp        # Single grain implementation
+│       ├── grain_cloud.h/.cpp  # Grain cloud manager
+│       └── sample_buffer.h/.cpp # Audio sample storage
+└── vst3sdk/                    # VST3 SDK (clone here)
+```
+
+## License
+
+This project uses the [Steinberg VST3 SDK](https://github.com/steinbergmedia/vst3sdk) which is licensed under the MIT license.
+
+## References
+
+- [VST3 SDK Documentation](https://steinbergmedia.github.io/vst3_dev_portal/)
+- [The Mangle by Sound Guru](https://rekkerd.org/sound-guru-releases-mangle-granular-instrument/)
