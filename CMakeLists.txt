@@ -91,6 +91,20 @@ smtg_target_set_bundle(GrainEngine
     COMPANY_NAME "GrainEngine"
 )
 
+# Set proper macOS bundle properties for VST3
+if(SMTG_MAC)
+    set_target_properties(GrainEngine PROPERTIES
+        MACOSX_BUNDLE_EXECUTABLE_NAME "GrainEngine"
+        MACOSX_BUNDLE_INFO_STRING "Grain Engine VST3 Plugin"
+        MACOSX_BUNDLE_GUI_IDENTIFIER "com.grainengine.vst3"
+        MACOSX_BUNDLE_BUNDLE_NAME "GrainEngine"
+        MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
+        MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
+        MACOSX_BUNDLE_COPYRIGHT "Copyright GrainEngine"
+        MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/cmake/Info.plist.in"
+    )
+endif()
+
 # Optional: Enable VSTGUI support (uncomment when ready for GUI development)
 # target_link_libraries(GrainEngine PRIVATE vstgui_support)
 
