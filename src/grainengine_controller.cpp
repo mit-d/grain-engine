@@ -2,9 +2,11 @@
 
 #include "base/source/fstreamer.h"
 #include "pluginterfaces/base/ibstream.h"
+#include "vstgui/plugin-bindings/vst3editor.h"
 
 using namespace Steinberg;
 using namespace Steinberg::Vst;
+using namespace VSTGUI;
 
 namespace GrainEngine {
 
@@ -158,6 +160,14 @@ tresult PLUGIN_API GrainEngineController::setComponentState(IBStream* state) {
     }
 
     return kResultOk;
+}
+
+IPlugView* PLUGIN_API GrainEngineController::createView(FIDString name) {
+    if (FIDStringsEqual(name, ViewType::kEditor)) {
+        auto* view = new VST3Editor(this, "view", "editor.uidesc");
+        return view;
+    }
+    return nullptr;
 }
 
 } // namespace GrainEngine

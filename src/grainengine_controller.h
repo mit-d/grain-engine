@@ -1,11 +1,13 @@
 #pragma once
 
 #include "public.sdk/source/vst/vsteditcontroller.h"
+#include "vstgui/plugin-bindings/vst3editor.h"
 #include "grainengine_cids.h"
 
 namespace GrainEngine {
 
-class GrainEngineController : public Steinberg::Vst::EditController {
+class GrainEngineController : public Steinberg::Vst::EditController,
+                              public VSTGUI::VST3EditorDelegate {
 public:
     GrainEngineController() = default;
     ~GrainEngineController() override = default;
@@ -21,8 +23,8 @@ public:
     // State
     Steinberg::tresult PLUGIN_API setComponentState(Steinberg::IBStream* state) override;
 
-    // For future GUI implementation
-    // Steinberg::IPlugView* PLUGIN_API createView(Steinberg::FIDString name) override;
+    // GUI
+    Steinberg::IPlugView* PLUGIN_API createView(Steinberg::FIDString name) override;
 };
 
 } // namespace GrainEngine

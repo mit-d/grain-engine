@@ -6,7 +6,7 @@ set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "Build architectures for
 project(GrainEngine
     VERSION 0.1.0
     DESCRIPTION "Granular Synthesis VST3 Plugin inspired by The Mangle"
-    LANGUAGES CXX
+    LANGUAGES CXX OBJCXX
 )
 
 set(CMAKE_CXX_STANDARD 17)
@@ -25,7 +25,7 @@ if(NOT EXISTS "${SMTG_VST3_SDK_PATH}/CMakeLists.txt")
 endif()
 
 # Disable SDK examples and unnecessary components for faster builds
-set(SMTG_ENABLE_VSTGUI_SUPPORT OFF CACHE BOOL "" FORCE)
+set(SMTG_ENABLE_VSTGUI_SUPPORT ON CACHE BOOL "" FORCE)
 set(SMTG_ENABLE_VST3_PLUGIN_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(SMTG_ENABLE_VST3_HOSTING_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(SMTG_RUN_VST_VALIDATOR OFF CACHE BOOL "" FORCE)
@@ -108,8 +108,14 @@ if(SMTG_MAC)
     )
 endif()
 
-# Optional: Enable VSTGUI support (uncomment when ready for GUI development)
-# target_link_libraries(GrainEngine PRIVATE vstgui_support)
+# VSTGUI support for custom UI
+target_link_libraries(GrainEngine PRIVATE vstgui_support)
+
+# Add UI resources
+smtg_target_add_plugin_resources(GrainEngine
+    RESOURCES
+        resource/editor.uidesc
+)
 
 # Installation paths
 if(SMTG_MAC)
