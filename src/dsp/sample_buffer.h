@@ -25,9 +25,7 @@ public:
     bool isStereo() const { return !bufferR.empty(); }
     size_t getNumSamples() const { return bufferL.size(); }
     double getSampleRate() const { return sampleRate; }
-    double getDurationSeconds() const {
-        return sampleRate > 0 ? bufferL.size() / sampleRate : 0.0;
-    }
+    double getDurationSeconds() const { return sampleRate > 0 ? bufferL.size() / sampleRate : 0.0; }
 
     // Get sample with linear interpolation
     // position is normalized (0-1)

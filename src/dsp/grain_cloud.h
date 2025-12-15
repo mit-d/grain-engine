@@ -40,12 +40,12 @@ private:
     std::vector<Grain> grains;
 
     // Grain scheduling
-    float grainRate = 10.0f;       // Grains per second
-    float grainSize = 100.0f;      // Duration in ms
+    float grainRate = 10.0f;  // Grains per second
+    float grainSize = 100.0f; // Duration in ms
     float samplesUntilNextGrain = 0.0f;
 
     // Position
-    float position = 0.0f;         // Normalized 0-1
+    float position = 0.0f; // Normalized 0-1
     float positionRandom = 0.0f;
 
     // Pitch
@@ -53,7 +53,7 @@ private:
     float pitchRandom = 0.0f;
 
     // Pan
-    float pan = 0.0f;              // -1 to 1
+    float pan = 0.0f; // -1 to 1
     float panRandom = 0.0f;
 
     // Envelope

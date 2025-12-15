@@ -22,14 +22,16 @@ public:
     Steinberg::tresult PLUGIN_API terminate() override;
 
     // Bus arrangement
-    Steinberg::tresult PLUGIN_API setBusArrangements(
-        Steinberg::Vst::SpeakerArrangement* inputs, Steinberg::int32 numIns,
-        Steinberg::Vst::SpeakerArrangement* outputs, Steinberg::int32 numOuts) override;
+    Steinberg::tresult PLUGIN_API setBusArrangements(Steinberg::Vst::SpeakerArrangement* inputs,
+                                                     Steinberg::int32 numIns,
+                                                     Steinberg::Vst::SpeakerArrangement* outputs,
+                                                     Steinberg::int32 numOuts) override;
 
     // Activation
     Steinberg::tresult PLUGIN_API setActive(Steinberg::TBool state) override;
     Steinberg::tresult PLUGIN_API setupProcessing(Steinberg::Vst::ProcessSetup& setup) override;
-    Steinberg::tresult PLUGIN_API canProcessSampleSize(Steinberg::int32 symbolicSampleSize) override;
+    Steinberg::tresult PLUGIN_API
+    canProcessSampleSize(Steinberg::int32 symbolicSampleSize) override;
 
     // Processing
     Steinberg::tresult PLUGIN_API process(Steinberg::Vst::ProcessData& data) override;
@@ -48,9 +50,9 @@ protected:
     float fGrainSize = 0.1f;
     float fGrainPosition = 0.0f;
     float fGrainPositionRandom = 0.0f;
-    float fGrainPitch = 0.5f;  // 0.5 = no pitch shift
+    float fGrainPitch = 0.5f; // 0.5 = no pitch shift
     float fGrainPitchRandom = 0.0f;
-    float fGrainPan = 0.5f;    // 0.5 = center
+    float fGrainPan = 0.5f; // 0.5 = center
     float fGrainPanRandom = 0.0f;
 
     // Envelope

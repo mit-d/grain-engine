@@ -1,5 +1,8 @@
 cmake_minimum_required(VERSION 3.19)
 
+# Build universal binary for macOS (Intel + Apple Silicon)
+set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "Build architectures for macOS")
+
 project(GrainEngine
     VERSION 0.1.0
     DESCRIPTION "Granular Synthesis VST3 Plugin inspired by The Mangle"

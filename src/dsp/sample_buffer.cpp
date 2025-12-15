@@ -5,11 +5,11 @@ namespace GrainEngine {
 void SampleBuffer::loadMono(const float* data, size_t numSamples, double sr) {
     sampleRate = sr;
     bufferL.assign(data, data + numSamples);
-    bufferR.clear();  // Mono - no right channel
+    bufferR.clear(); // Mono - no right channel
 }
 
-void SampleBuffer::loadStereo(const float* dataL, const float* dataR,
-                               size_t numSamples, double sr) {
+void SampleBuffer::loadStereo(const float* dataL, const float* dataR, size_t numSamples,
+                              double sr) {
     sampleRate = sr;
     bufferL.assign(dataL, dataL + numSamples);
     bufferR.assign(dataR, dataR + numSamples);
@@ -41,7 +41,7 @@ void SampleBuffer::getSampleInterpolated(float position, float& outL, float& out
     if (!bufferR.empty()) {
         outR = bufferR[index0] * (1.0f - frac) + bufferR[index1] * frac;
     } else {
-        outR = outL;  // Mono to stereo
+        outR = outL; // Mono to stereo
     }
 }
 

@@ -20,25 +20,25 @@ enum ParameterIDs : Steinberg::Vst::ParamID {
     kParamMasterMix,
 
     // Grain parameters
-    kParamGrainRate = 100,      // Grains per second
-    kParamGrainSize,            // Duration of each grain in ms
-    kParamGrainPosition,        // Playback position in sample (0-1)
-    kParamGrainPositionRandom,  // Randomization of position
-    kParamGrainPitch,           // Pitch shift in semitones
-    kParamGrainPitchRandom,     // Pitch randomization
-    kParamGrainPan,             // Stereo pan (-1 to 1)
-    kParamGrainPanRandom,       // Pan randomization
+    kParamGrainRate = 100,     // Grains per second
+    kParamGrainSize,           // Duration of each grain in ms
+    kParamGrainPosition,       // Playback position in sample (0-1)
+    kParamGrainPositionRandom, // Randomization of position
+    kParamGrainPitch,          // Pitch shift in semitones
+    kParamGrainPitchRandom,    // Pitch randomization
+    kParamGrainPan,            // Stereo pan (-1 to 1)
+    kParamGrainPanRandom,      // Pan randomization
 
     // Envelope parameters
-    kParamGrainAttack = 200,    // Attack time (0-1 of grain)
-    kParamGrainDecay,           // Decay time (0-1 of grain)
-    kParamGrainSustain,         // Sustain level
-    kParamGrainRelease,         // Release time
+    kParamGrainAttack = 200, // Attack time (0-1 of grain)
+    kParamGrainDecay,        // Decay time (0-1 of grain)
+    kParamGrainSustain,      // Sustain level
+    kParamGrainRelease,      // Release time
 
     // Filter parameters
     kParamFilterCutoff = 300,
     kParamFilterResonance,
-    kParamFilterType,           // LP, HP, BP, Notch
+    kParamFilterType, // LP, HP, BP, Notch
 
     // Modulation sources (for future expansion)
     kParamModLFORate = 400,
@@ -61,14 +61,7 @@ enum FilterType {
 };
 
 // LFO shapes
-enum LFOShape {
-    kLFOSine = 0,
-    kLFOTriangle,
-    kLFOSaw,
-    kLFOSquare,
-    kLFORandom,
-    kNumLFOShapes
-};
+enum LFOShape { kLFOSine = 0, kLFOTriangle, kLFOSaw, kLFOSquare, kLFORandom, kNumLFOShapes };
 
 // Constants
 constexpr int kMaxLayers = 8;           // 8 layers like The Mangle

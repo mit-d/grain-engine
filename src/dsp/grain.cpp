@@ -3,16 +3,16 @@
 
 namespace GrainEngine {
 
-void Grain::trigger(float position, float durationMs, float pitchRatio_,
-                    float pan, float amplitude_) {
+void Grain::trigger(float position, float durationMs, float pitchRatio_, float pan,
+                    float amplitude_) {
     startPosition = position;
     currentPosition = position;
     pitchRatio = pitchRatio_;
     amplitude = amplitude_;
 
     // Calculate pan coefficients (constant power panning)
-    float panNorm = (pan + 1.0f) * 0.5f;  // Convert -1..1 to 0..1
-    panL = std::cos(panNorm * 1.5707963f);  // pi/2
+    float panNorm = (pan + 1.0f) * 0.5f;   // Convert -1..1 to 0..1
+    panL = std::cos(panNorm * 1.5707963f); // pi/2
     panR = std::sin(panNorm * 1.5707963f);
 
     // Calculate grain duration in samples

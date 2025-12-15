@@ -39,10 +39,10 @@ tresult PLUGIN_API GrainEngineProcessor::terminate() {
     return AudioEffect::terminate();
 }
 
-tresult PLUGIN_API GrainEngineProcessor::setBusArrangements(
-    SpeakerArrangement* inputs, int32 numIns,
-    SpeakerArrangement* outputs, int32 numOuts) {
-
+tresult PLUGIN_API GrainEngineProcessor::setBusArrangements(SpeakerArrangement* inputs,
+                                                            int32 numIns,
+                                                            SpeakerArrangement* outputs,
+                                                            int32 numOuts) {
     // Accept stereo output
     if (numOuts >= 1 && outputs[0] == SpeakerArr::kStereo) {
         return AudioEffect::setBusArrangements(inputs, numIns, outputs, numOuts);
@@ -155,53 +155,53 @@ void GrainEngineProcessor::processParameterChanges(IParameterChanges* paramChang
                 ParamID paramId = paramQueue->getParameterId();
 
                 switch (paramId) {
-                    case kParamMasterGain:
-                        fMasterGain = static_cast<float>(value);
-                        break;
-                    case kParamMasterMix:
-                        fMasterMix = static_cast<float>(value);
-                        break;
-                    case kParamGrainRate:
-                        fGrainRate = static_cast<float>(value);
-                        break;
-                    case kParamGrainSize:
-                        fGrainSize = static_cast<float>(value);
-                        break;
-                    case kParamGrainPosition:
-                        fGrainPosition = static_cast<float>(value);
-                        break;
-                    case kParamGrainPositionRandom:
-                        fGrainPositionRandom = static_cast<float>(value);
-                        break;
-                    case kParamGrainPitch:
-                        fGrainPitch = static_cast<float>(value);
-                        break;
-                    case kParamGrainPitchRandom:
-                        fGrainPitchRandom = static_cast<float>(value);
-                        break;
-                    case kParamGrainPan:
-                        fGrainPan = static_cast<float>(value);
-                        break;
-                    case kParamGrainPanRandom:
-                        fGrainPanRandom = static_cast<float>(value);
-                        break;
-                    case kParamGrainAttack:
-                        fGrainAttack = static_cast<float>(value);
-                        break;
-                    case kParamGrainRelease:
-                        fGrainRelease = static_cast<float>(value);
-                        break;
-                    case kParamFilterCutoff:
-                        fFilterCutoff = static_cast<float>(value);
-                        break;
-                    case kParamFilterResonance:
-                        fFilterResonance = static_cast<float>(value);
-                        break;
-                    case kParamFilterType:
-                        nFilterType = static_cast<int32_t>(value * (kNumFilterTypes - 1) + 0.5);
-                        break;
-                    default:
-                        break;
+                case kParamMasterGain:
+                    fMasterGain = static_cast<float>(value);
+                    break;
+                case kParamMasterMix:
+                    fMasterMix = static_cast<float>(value);
+                    break;
+                case kParamGrainRate:
+                    fGrainRate = static_cast<float>(value);
+                    break;
+                case kParamGrainSize:
+                    fGrainSize = static_cast<float>(value);
+                    break;
+                case kParamGrainPosition:
+                    fGrainPosition = static_cast<float>(value);
+                    break;
+                case kParamGrainPositionRandom:
+                    fGrainPositionRandom = static_cast<float>(value);
+                    break;
+                case kParamGrainPitch:
+                    fGrainPitch = static_cast<float>(value);
+                    break;
+                case kParamGrainPitchRandom:
+                    fGrainPitchRandom = static_cast<float>(value);
+                    break;
+                case kParamGrainPan:
+                    fGrainPan = static_cast<float>(value);
+                    break;
+                case kParamGrainPanRandom:
+                    fGrainPanRandom = static_cast<float>(value);
+                    break;
+                case kParamGrainAttack:
+                    fGrainAttack = static_cast<float>(value);
+                    break;
+                case kParamGrainRelease:
+                    fGrainRelease = static_cast<float>(value);
+                    break;
+                case kParamFilterCutoff:
+                    fFilterCutoff = static_cast<float>(value);
+                    break;
+                case kParamFilterResonance:
+                    fFilterResonance = static_cast<float>(value);
+                    break;
+                case kParamFilterType:
+                    nFilterType = static_cast<int32_t>(value * (kNumFilterTypes - 1) + 0.5);
+                    break;
+                default:
+                    break;
                 }
             }
         }
@@ -211,7 +211,8 @@ void GrainEngineProcessor::processParameterChanges(IParameterChanges* paramChang
 }
 
 void GrainEngineProcessor::updateGrainCloudParameters() {
-    if (!grainCloud) return;
+    if (!grainCloud)
+        return;
 
     // Convert normalized values to actual values
     float rate = kMinGrainRate + fGrainRate * (kMaxGrainRate - kMinGrainRate);
@@ -235,7 +236,8 @@ tresult PLUGIN_API GrainEngineProcessor::setState(IBStream* state) {
 
     // Read version
     int32 version = 0;
-    if (!streamer.readInt32(version)) return kResultFalse;
+    if (!streamer.readInt32(version))
+        return kResultFalse;
 
     // Read parameters
     streamer.readFloat(fMasterGain);

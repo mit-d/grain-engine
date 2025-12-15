@@ -21,8 +21,7 @@ public:
     // pitchRatio: playback speed (1.0 = normal, 2.0 = octave up, 0.5 = octave down)
     // pan: stereo position (-1 to 1)
     // amplitude: gain (0-1)
-    void trigger(float position, float durationMs, float pitchRatio,
-                 float pan, float amplitude);
+    void trigger(float position, float durationMs, float pitchRatio, float pan, float amplitude);
 
     // Process one sample, returns true if grain is still active
     bool process(float& outL, float& outR, const SampleBuffer& buffer);
@@ -49,7 +48,7 @@ private:
     float panR = 1.0f;            // Right pan coefficient
     float amplitude = 1.0f;
 
-    int grainSamples = 0;         // Total grain duration in samples
+    int grainSamples = 0; // Total grain duration in samples
     int samplesProcessed = 0;
 
     bool active = false;

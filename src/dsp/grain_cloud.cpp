@@ -5,11 +5,7 @@
 namespace GrainEngine {
 
 GrainCloud::GrainCloud(double sr, int maxGrains_)
-    : sampleRate(sr)
-    , maxGrains(maxGrains_)
-    , grains(maxGrains_)
-    , rng(std::random_device{}())
-{
+    : sampleRate(sr), maxGrains(maxGrains_), grains(maxGrains_), rng(std::random_device{}()) {
     for (auto& grain : grains) {
         grain.setSampleRate(sr);
     }
@@ -56,7 +52,7 @@ void GrainCloud::noteOn(int pitch, float vel) {
     currentNote = pitch;
     velocity = vel;
     playing = true;
-    samplesUntilNextGrain = 0;  // Trigger immediately
+    samplesUntilNextGrain = 0; // Trigger immediately
 }
 
 void GrainCloud::noteOff(int pitch) {
@@ -66,8 +62,7 @@ void GrainCloud::noteOff(int pitch) {
     }
 }
 
-void GrainCloud::process(float* outL, float* outR, int numSamples,
-                          const SampleBuffer& buffer) {
+void GrainCloud::process(float* outL, float* outR, int numSamples, const SampleBuffer& buffer) {
     for (int i = 0; i < numSamples; ++i) {
         float sampleL = 0.0f;
         float sampleR = 0.0f;
@@ -100,7 +95,8 @@ void GrainCloud::process(float* outL, float* outR, int numSamples,
 
 void GrainCloud::triggerGrain() {
     int grainIndex = findFreeGrain();
-    if (grainIndex < 0) return;  // No free grains
+    if (grainIndex < 0)
+        return; // No free grains
 
     Grain& grain = grains[grainIndex];
 
@@ -132,7 +128,7 @@ int GrainCloud::findFreeGrain() {
             return i;
         }
     }
-    return -1;  // All grains in use
+    return -1; // All grains in use
 }
 
 void GrainCloud::reset() {

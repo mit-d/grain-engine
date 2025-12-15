@@ -69,8 +69,8 @@ public:
 
 private:
     double sampleRate = 44100.0;
-    float attack = 0.1f;    // Proportion of grain for attack
-    float release = 0.1f;   // Proportion of grain for release
+    float attack = 0.1f;  // Proportion of grain for attack
+    float release = 0.1f; // Proportion of grain for release
 
     int totalSamples = 0;
     int attackSamples = 0;
