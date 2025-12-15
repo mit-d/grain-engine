@@ -1,0 +1,66 @@
+version: '3'
+
+vars:
+  BUILD_DIR: build
+  BUILD_TYPE: Release
+
+tasks:
+  default:
+    desc: Build the plugin (Release)
+    deps: [build]
+
+  configure:
+    desc: Configure CMake
+    cmds:
+      - cmake -B {{.BUILD_DIR}} -DCMAKE_BUILD_TYPE={{.BUILD_TYPE}}
+    status:
+      - test -f {{.BUILD_DIR}}/CMakeCache.txt
+
+  build:
+    desc: Build the plugin
+    deps: [configure]
+    cmds:
+      - cmake --build {{.BUILD_DIR}} --config {{.BUILD_TYPE}}
+
+  clean:
+    desc: Remove build directory
+    cmds:
+      - rm -rf {{.BUILD_DIR}}
+
+  rebuild:
+    desc: Clean and rebuild
+    cmds:
+      - task: clean
+      - task: build
+
+  install:
+    desc: Install plugin to VST3 folder
+    deps: [build]
+    cmds:
+      - cmake --install {{.BUILD_DIR}}
+
+  debug:
+    desc: Build with Debug configuration
+    cmds:
+      - task: build
+        vars:
+          BUILD_TYPE: Debug
+
+  release:
+    desc: Build with Release configuration
+    cmds:
+      - task: build
+        vars:
+          BUILD_TYPE: Release
+
+  watch:
+    desc: Rebuild on file changes (requires fswatch)
+    cmds:
+      - fswatch -o src/ | xargs -n1 -I{} task build
+
+  open:
+    desc: Open project in Xcode (macOS)
+    cmds:
+      - cmake -B {{.BUILD_DIR}} -G Xcode
+      - open {{.BUILD_DIR}}/GrainEngine.xcodeproj
+    platforms: [darwin]
