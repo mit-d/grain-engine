@@ -51,7 +51,15 @@ cmake -G Ninja -DCMAKE_BUILD_TYPE=Release ..
 ninja
 ```
 
-The plugin will be built to `build/VST3/Release/GrainEngine.vst3` and symlinked to `~/Library/Audio/Plug-Ins/VST3/`.
+5. Install to system VST3 folder:
+```bash
+ninja install
+```
+
+The plugin will be installed to:
+- **macOS**: `~/Library/Audio/Plug-Ins/VST3/`
+- **Windows**: `C:\Program Files\Common Files\VST3\`
+- **Linux**: `~/.vst3/`
 
 ### Platform-specific
 

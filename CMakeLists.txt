@@ -104,7 +104,11 @@ elseif(SMTG_LINUX)
 endif()
 
 # Install target: ninja install
+# Remove existing symlink/folder first, then copy the bundle
+install(CODE "
+    file(REMOVE_RECURSE \"${VST3_INSTALL_PATH}/GrainEngine.vst3\")
+    message(STATUS \"Installing GrainEngine.vst3 to ${VST3_INSTALL_PATH}\")
+")
 install(DIRECTORY "${CMAKE_BINARY_DIR}/VST3/${CMAKE_BUILD_TYPE}/GrainEngine.vst3"
     DESTINATION "${VST3_INSTALL_PATH}"
-    COMPONENT plugin
 )
